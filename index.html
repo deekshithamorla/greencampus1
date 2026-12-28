@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Campus - Sustainability Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🌱 Green Campus</div>
+    <nav>
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('login')">Login</a>
+        <a href="#" onclick="showPage('register')">Register</a>
+        <a href="#" onclick="showPage('suggestions')">Suggestions</a>
+        <button id="logoutBtn" class="logout" onclick="logout()" hidden>Logout</button>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+    <div class="hero">
+        <h1>Make Your Campus Greener!</h1>
+        <p>
+            Report environmental issues, track complaints
+            and help create a sustainable campus.
+        </p>
+        <button onclick="showPage('login')">Get Started</button>
+    </div>
+
+    <h2 class="center">Our Sustainability Areas</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h2>💧</h2>
+            <h3>Water Management</h3>
+            <p>Report water leakage and wastage.</p>
+        </div>
+
+        <div class="card">
+            <h2>⚡</h2>
+            <h3>Electricity</h3>
+            <p>Report unnecessary electricity usage.</p>
+        </div>
+
+        <div class="card">
+            <h2>♻️</h2>
+            <h3>Waste Management</h3>
+            <p>Report improper waste disposal.</p>
+        </div>
+
+        <div class="card">
+            <h2>🌳</h2>
+            <h3>Green Spaces</h3>
+            <p>Maintain campus gardens and plants.</p>
+        </div>
+    </div>
+
+    <div class="center">
+        <button onclick="showPage('register')">Join Green Campus</button>
+    </div>
+</section>
+
+<!-- REGISTER PAGE -->
+<section id="register" class="page">
+    <div class="form-container">
+        <h2>Create Account</h2>
+
+        <form id="registerForm">
+            <label>Full Name</label>
+            <input type="text" id="regName" placeholder="Enter your name" required>
+
+            <label>Email</label>
+            <input type="email" id="regEmail" placeholder="Enter email" required>
+
+            <label>Password</label>
+            <input type="password" id="regPassword" placeholder="Create password" required>
+
+            <label>Role</label>
+            <select id="regRole" required>
+                <option value="student">Student</option>
+                <option value="faculty">Faculty</option>
+            </select>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p>Already registered?
+            <a href="#" onclick="showPage('login')">Login here</a>
+        </p>
+        <p id="registerMessage" class="message"></p>
+    </div>
+</section>
+
+<!-- LOGIN PAGE -->
+<section id="login" class="page">
+    <div class="form-container">
+        <h2>Login</h2>
+
+        <form id="loginForm">
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="Enter email" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p>Don't have an account?
+            <a href="#" onclick="showPage('register')">Register</a>
+        </p>
+
+        <p id="loginMessage" class="message"></p>
+
+        <div class="demo-info">
+            <b>Demo Admin Login</b>
+            <p>Email: admin@greencampus.com</p>
+            <p>Password: admin123</p>
+        </div>
+    </div>
+</section>
+
+<!-- STUDENT DASHBOARD -->
+<section id="student" class="page">
+    <h1>Student Dashboard</h1>
+    <p>Welcome, <span id="studentName"></span>!</p>
+
+    <div class="cards stats">
+        <div class="stat-card">
+            <h2 id="myTotal">0</h2>
+            <p>My Complaints</p>
+        </div>
+        <div class="stat-card">
+            <h2 id="myPending">0</h2>
+            <p>Pending</p>
+        </div>
+        <div class="stat-card">
+            <h2 id="myResolved">0</h2>
+            <p>Resolved</p>
+        </div>
+    </div>
+
+    <div class="center">
+        <button onclick="showPage('report')">+ Report New Issue</button>
+        <button class="secondary" onclick="showPage('myReports')">View My Reports</button>
+    </div>
+</section>
+
+<!-- REPORT ISSUE PAGE -->
+<section id="report" class="page">
+    <div class="form-container wide">
+        <h2>Report Environmental Issue</h2>
+
+        <form id="reportForm">
+            <label>Issue Title</label>
+            <input type="text" id="issueTitle" placeholder="Example: Water tap leakage" required>
+
+            <label>Category</label>
+            <select id="issueCategory" required>
+                <option value="">Select Category</option>
+                <option value="Water">Water Management</option>
+                <option value="Electricity">Electricity Wastage</option>
+                <option value="Waste">Waste Management</option>
+                <option value="Green Spaces">Green Spaces</option>
+                <option value="Other">Other Environmental Issue</option>
+            </select>
+
+            <label>Campus Location</label>
+            <input type="text" id="issueLocation" placeholder="Example: Block A, Room 101" required>
+
+            <label>Problem Description</label>
+            <textarea id="issueDescription" rows="4"
+                placeholder="Describe the environmental problem..." required></textarea>
+
+            <button type="submit">Submit Complaint</button>
+        </form>
+
+        <p id="reportMessage" class="message"></p>
+    </div>
+</section>
+
+<!-- STUDENT REPORTS -->
+<section id="myReports" class="page">
+    <h1>My Complaints</h1>
+    <div id="myReportsList"></div>
+    <button onclick="showPage('student')">Back to Dashboard</button>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="admin" class="page">
+    <h1>Administrator Dashboard</h1>
+    <p>Manage campus environmental complaints.</p>
+
+    <div class="cards stats">
+        <div class="stat-card">
+            <h2 id="totalCount">0</h2>
+            <p>Total Complaints</p>
+        </div>
+        <div class="stat-card">
+            <h2 id="pendingCount">0</h2>
+            <p>Pending</p>
+        </div>
+        <div class="stat-card">
+            <h2 id="progressCount">0</h2>
+            <p>In Progress</p>
+        </div>
+        <div class="stat-card">
+            <h2 id="resolvedCount">0</h2>
+            <p>Resolved</p>
+        </div>
+    </div>
+
+    <h2>Search and Filter Complaints</h2>
+
+    <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search by title or location">
+
+        <select id="filterCategory">
+            <option value="">All Categories</option>
+            <option value="Water">Water</option>
+            <option value="Electricity">Electricity</option>
+            <option value="Waste">Waste</option>
+            <option value="Green Spaces">Green Spaces</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <select id="filterStatus">
+            <option value="">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+        </select>
+    </div>
+
+    <h2>All Complaints</h2>
+    <div id="adminReportsList"></div>
+
+    <h2>Category-wise Analytics</h2>
+    <div id="analytics"></div>
+</section>
+
+<!-- SUGGESTIONS PAGE -->
+<section id="suggestions" class="page">
+    <h1>Sustainability Suggestions</h1>
+
+    <div class="cards">
+        <div class="card">
+            <h2>💧 Water Saving</h2>
+            <p>Repair leaking taps immediately.</p>
+            <p>Close taps after use.</p>
+            <p>Use water responsibly.</p>
+        </div>
+
+        <div class="card">
+            <h2>⚡ Save Electricity</h2>
+            <p>Switch off lights when not needed.</p>
+            <p>Turn off fans in empty rooms.</p>
+            <p>Use energy-efficient appliances.</p>
+        </div>
+
+        <div class="card">
+            <h2>♻️ Waste Reduction</h2>
+            <p>Separate wet and dry waste.</p>
+            <p>Use reusable materials.</p>
+            <p>Recycle whenever possible.</p>
+        </div>
+
+        <div class="card">
+            <h2>🌳 Green Campus</h2>
+            <p>Plant more trees.</p>
+            <p>Maintain gardens.</p>
+            <p>Avoid plastic pollution.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>🌱 Green Campus | Smart Sustainability Management System</p>
+    <p>Building a Cleaner and Greener Future</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
